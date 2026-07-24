@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SonicGlass Player</title>
+  <meta name="description" content="A premium glassmorphism music player with neon pulse aesthetics, built for an immersive listening experience."/>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Ambient background glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- ── Header ── -->
+  <header class="app-header">
+    <button class="icon-btn" id="btn-minimize" aria-label="Minimize">
+      <span class="material-symbols-outlined">keyboard_arrow_down</span>
+    </button>
+    <span class="now-playing-label" id="now-playing-label">NOW PLAYING</span>
+    <button class="icon-btn" id="btn-menu" aria-label="More options">
+      <span class="material-symbols-outlined">more_vert</span>
+    </button>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main-content" style="padding-bottom:40px;">
+
+    <!-- Album Art -->
+    <section class="album-art-section">
+      <div class="album-art-wrapper" id="album-art-wrapper">
+        <div class="album-art-glow"></div>
+        <div class="album-art-frame">
+          <img id="track-art" src="" alt="Album Art" class="album-img"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- Track Info -->
+    <section class="track-info">
+      <h1 class="track-name" id="track-name">Track Name</h1>
+      <p class="track-artist" id="track-artist">Artist</p>
+    </section>
+
+    <!-- Transport Controls -->
+    <section class="transport-section">
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div class="progress-fill" id="progress-fill"></div>
+          <input type="range" min="0" max="100" value="0" class="seek-slider" id="seek-slider" aria-label="Seek"/>
+        </div>
+        <div class="time-row">
+          <span class="time-label font-mono" id="current-time">0:00</span>
+          <span class="time-label font-mono" id="total-duration">0:00</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="controls-row">
+        <button class="transport-btn" id="prev-btn" aria-label="Previous track" onclick="prevTrack()">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">skip_previous</span>
+        </button>
+        <button class="play-btn" id="play-btn" aria-label="Play/Pause" onclick="playpauseTrack()">
+          <span class="material-symbols-outlined" id="play-icon" style="font-variation-settings:'FILL' 1">play_arrow</span>
+        </button>
+        <button class="transport-btn" id="next-btn" aria-label="Next track" onclick="nextTrack()">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">skip_next</span>
+        </button>
+      </div>
+
+      <!-- Volume Slider -->
+      <div class="volume-row">
+        <span class="material-symbols-outlined vol-icon">volume_down</span>
+        <div class="volume-bar-bg">
+          <div class="volume-fill" id="volume-fill" style="width:99%"></div>
+          <input type="range" min="0" max="100" value="99" class="volume-slider" id="volume-slider" aria-label="Volume"/>
+        </div>
+        <span class="material-symbols-outlined vol-icon">volume_up</span>
+      </div>
+
+    </section>
+
+    <!-- Secondary: Lyrics & Playlist -->
+    <section class="secondary-section">
+
+      <!-- Playlist Card -->
+      <div class="glass-card playlist-card">
+        <div class="playlist-header">
+          <span class="chip-label primary-label">UP NEXT</span>
+          <span class="chip-label muted-label" id="track-count"></span>
+        </div>
+        <div class="playlist-tracks" id="playlist-tracks">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+
+
+  <script src="main.js"></script>
+</body>
+</html>
